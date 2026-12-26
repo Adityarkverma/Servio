@@ -16,7 +16,8 @@ dotenv.config();
 const googleClient = new OAuth2Client(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI
+    process.env.GOOGLE_REDIRECT_URI ||
+        "https://servio-7ln5fbm8k-devzapp1.vercel.app/api/auth/google/callback"
 );
 
 // Helper to prevent open redirects (only allow local paths like "/recipes")
@@ -181,7 +182,9 @@ export const googleAuth = (req, res) => {
  * Google sends ?code=... here; we verify, find/create user in DB, set cookie, redirect back to frontend
  */
 export const googleCallback = async (req, res) => {
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    const clientUrl = (
+        process.env.CLIENT_URL || "https://servio-7ln5fbm8k-devzapp1.vercel.app"
+    ).replace(/\/$/, "");
 
     try {
         const { code, state } = req.query;

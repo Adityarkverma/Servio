@@ -12,9 +12,13 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT;
 
+const allowedOrigin = (
+    process.env.CLIENT_URL || "https://servio-7ln5fbm8k-devzapp1.vercel.app"
+).replace(/\/$/, "");
+
 app.use(
     cors({
-        origin: process.env.CLIENT_URL,
+        origin: allowedOrigin,
         credentials: true,
     })
 );
